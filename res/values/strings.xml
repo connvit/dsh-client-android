@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">DSH Client</string>
+
+    <string name="error_title">Нет связи с сервером</string>
+    <string name="error_hint">Проверьте интернет и адрес сервера, затем повторите.</string>
+    <string name="retry">Повторить</string>
+    <string name="open_in_browser">Открыть в браузере</string>
+    <string name="change_address">Изменить адрес</string>
+    <string name="back_again">Нажмите «Назад» ещё раз, чтобы выйти</string>
+    <string name="download_saving">Скачиваю %1$s…</string>
+    <string name="download_saved">Скачано: %1$s</string>
+    <string name="download_failed">Не удалось скачать файл</string>
+    <string name="download_failed_http">Не удалось скачать файл: сервер ответил %1$s</string>
+    <string name="download_failed_reason">Не удалось скачать файл: %1$s</string>
+    <string name="mic_denied">Нет доступа к микрофону</string>
+    <string name="file_pick_failed">Не удалось выбрать файл</string>
+
+    <string name="setup_title">Подключение к серверу</string>
+    <string name="setup_hint">Укажите адрес вашего DeepSeek Harness и выберите способ входа.</string>
+    <string name="setup_address">Адрес сервера</string>
+    <string name="setup_example">https://dsh.example.com:8787</string>
+    <string name="setup_method">Способ входа</string>
+    <string name="setup_method_login">Логин и пароль сервера</string>
+    <string name="setup_method_token">Ссылка с токеном</string>
+    <string name="setup_login_user">Логин</string>
+    <string name="setup_login_user_example">например, owner</string>
+    <string name="setup_login_password">Пароль</string>
+    <string name="setup_login_password_example">пароль от входа в DSH</string>
+    <string name="setup_signin">Войти</string>
+    <string name="setup_check">Проверить и подключиться</string>
+    <string name="setup_checking">Проверяю связь с сервером…</string>
+    <string name="setup_signing_in">Проверяю логин и пароль…</string>
+    <string name="setup_login_ok">Вход выполнен, открываю…</string>
+    <string name="setup_login_bad">Неверный логин или пароль</string>
+    <string name="setup_login_many">Слишком много попыток. Подождите несколько минут и повторите.</string>
+    <string name="setup_login_user_empty">Введите логин</string>
+    <string name="setup_login_password_empty">Введите пароль</string>
+    <string name="setup_bad_url">Не похоже на адрес. Пример: https://dsh.example.com:8787</string>
+    <string name="setup_ok">Сервер отвечает, подключаюсь…</string>
+    <string name="setup_fail">Сервер не ответил: %1$s</string>
+    <string name="setup_fail_unknown">неизвестная ошибка</string>
+    <string name="setup_token_hint">Вставьте ссылку, которую напечатал DSH при запуске, — токен подхватится сам и после первого входа сотрётся.</string>
+    <string name="setup_token_example">https://dsh.example.com:8787/?token=…</string>
+    <string name="setup_no_password_auth">Вход по паролю недоступен</string>
+    <string name="setup_no_password_auth_text">Этот сервер не отдаёт форму входа по логину и паролю. Войдите по токен-ссылке из DSH либо откройте собственную страницу входа сервера.</string>
+    <string name="setup_use_token">Ввести токен</string>
+    <string name="setup_open_login_page">Открыть страницу входа</string>
+    <string name="setup_about">Приложение хранит адрес сервера и настройки только на этом телефоне. Логин и пароль проверяет сам сервер, пароль нигде не сохраняется.</string>
+    <string name="setup_insecure_title">Без шифрования</string>
+    <string name="setup_insecure_text">Адрес начинается с http:// — трафик не шифруется, пароль может быть виден в сети. Продолжить?</string>
+
+    <string name="settings_title">Настройки</string>
+    <string name="settings_server">Сервер</string>
+    <string name="settings_auth_method">Способ входа</string>
+    <string name="settings_auth_login">Логин и пароль</string>
+    <string name="settings_auth_token">Ссылка с токеном</string>
+    <string name="settings_lock_mode">Вход в приложение</string>
+    <string name="settings_lock_none">Без пароля — открывать сразу</string>
+    <string name="settings_lock_pin">PIN-код приложения</string>
+    <string name="settings_lock_device">Биометрия или пароль устройства</string>
+    <string name="settings_lock_hint">На телефоне не задан пароль, PIN или отпечаток — вход по паролю устройства недоступен, но PIN приложения работает.</string>
+    <string name="settings_lock_unavailable">На телефоне не задан пароль или отпечаток — этот способ недоступен</string>
+    <string name="settings_change_pin">Сменить PIN-код</string>
+    <string name="settings_pin_title">PIN-код приложения</string>
+    <string name="settings_pin_hint">PIN, 4–6 цифр</string>
+    <string name="settings_pin_repeat">Повторите PIN</string>
+    <string name="settings_pin_length">Нужно от 4 до 6 цифр</string>
+    <string name="settings_pin_mismatch">PIN-коды не совпадают</string>
+    <string name="settings_pin_failed">Не удалось сохранить PIN</string>
+    <string name="settings_pin_saved">PIN сохранён</string>
+    <string name="settings_logout">Выйти (сбросить сессию)</string>
+    <string name="settings_logged_out">Сессия сброшена</string>
+    <string name="settings_reset">Сбросить приложение</string>
+    <string name="settings_reset_confirm">Удалить адрес сервера, сессию, PIN и настройки? Приложение вернётся к первому запуску.</string>
+    <string name="settings_reset_done">Готово</string>
+    <string name="settings_hint">Долгое нажатие «Назад» в приложении тоже открывает эти настройки.</string>
+    <string name="lock_title">Разблокируйте DSH</string>
+    <string name="lock_subtitle">Подтвердите вход на устройстве</string>
+    <string name="version_line">Версия %1$s</string>
+
+    <string name="lock_pin_title">Введите PIN</string>
+    <string name="lock_pin_subtitle">PIN-код приложения</string>
+    <string name="lock_pin_wrong">Неверный PIN. Осталось попыток: %1$d</string>
+    <string name="lock_pin_wait">Слишком много попыток. Подождите %1$d с</string>
+    <string name="lock_pin_enter">Войти</string>
+    <string name="lock_pin_forgot">Забыли PIN?</string>
+    <string name="lock_pin_recover_title">Подтвердите, что это ваш телефон</string>
+    <string name="lock_pin_recover_subtitle">Пароль или биометрия устройства</string>
+    <string name="lock_pin_reset_text">PIN не восстанавливается. Можно сбросить приложение и настроить его заново — адрес сервера, сессия и PIN будут удалены.</string>
+    <string name="lock_pin_reset_yes">Сбросить приложение</string>
+
+    <string name="save">Сохранить</string>
+    <string name="continue_">Продолжить</string>
+    <string name="cancel">Отмена</string>
+    <string name="ok">ОК</string>
+</resources>

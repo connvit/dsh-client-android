@@ -1,0 +1,22 @@
+# сборка
+build/
+.classes/
+*.apk
+
+# ключ подписи — не публикуется никогда
+keystore/
+*.jks
+*.keystore
+password.txt
+
+# шрифты нужны были только для экспериментов со значком, в APK не попадают
+assets/fonts/
+
+# мусор IDE и системы
+local.properties
+.idea/
+*.iml
+.DS_Store
+
+# рабочие скрипты-однодневки, в публикацию не идут
+tools/scratch/
