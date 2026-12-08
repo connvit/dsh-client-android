@@ -1,8 +1,13 @@
 # DSH Client для Android
 
 <p align="center">
-  <img src="iconsrc/generated/launcher-mock.png" width="460"
-       alt="DSH Client на домашнем экране — квадратная, круглая и тематическая маски">
+  <img src="docs/banner.png" width="820" alt="DSH Client — DeepSeek Harness на Android">
+</p>
+
+<p align="center">
+  <a href="../../releases/latest"><img src="https://img.shields.io/github/v/release/connvit/dsh-client-android?label=APK" alt="Последний APK"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/лицензия-MIT-blue" alt="MIT"></a>
+  <img src="https://img.shields.io/badge/minSdk-24%20·%20targetSdk-34-informational" alt="Android 7.0+">
 </p>
 
 Мобильный клиент для **DeepSeek Harness**: открывает ваш
@@ -10,7 +15,7 @@
 Свой сервер, свой адрес, своя сессия: приложение не привязано ни к какому хосту, адрес
 вводится при первом запуске и меняется в настройках.
 
-`minSdk 24` · `targetSdk 34` · Java, без Gradle и без сторонних библиотек · MIT
+Java, без Gradle и без сторонних библиотек · Android 7.0+ · MIT
 
 **[Скачать последний APK](../../releases/latest)** — около 160 КБ.
 
@@ -58,9 +63,14 @@ bash build.sh
 попадают). Свой ключ можно подставить через `DSH_KEYSTORE` и `DSH_KS_PASS`.
 
 Версия берётся из `src/ru/serv2026/dsh/AppInfo.java`. Результат:
-`build/dsh-1.7.apk` (подписан, готов к установке).
+`build/dsh-1.8.apk` (подписан, готов к установке).
 
 ## Значок
+
+<p align="center">
+  <img src="iconsrc/generated/launcher-mock.png" width="420"
+       alt="Значок на домашнем экране: квадратная, круглая и тематическая маски">
+</p>
 
 
 Значок собирается из исходной картинки `iconsrc/source/dsh-icon.jpg` генератором
@@ -95,6 +105,17 @@ $JAVA_HOME/bin/java -Djava.awt.headless=true -cp /tmp/icons \
 Пять пар файлов копируются в `res/mipmap-*/`, адаптивный значок описан в
 `res/mipmap-anydpi-v26/ic_launcher.xml` и `ic_launcher_round.xml`.
 
+Карточка проекта `docs/banner.png` собирается отдельно — `tools/Banner.java`. Текст в ней
+не набирается через `java.awt.Font` (в песочнице нет fontconfig, `Font` падает с
+«Fontconfig head is null»), а рисуется контурами глифов: `tools/TtfShape.java` разбирает
+TrueType сам, включая составные глифы вроде «й» и ширины из `hmtx`.
+
+```bash
+$JAVA_HOME/bin/javac -nowarn -encoding UTF-8 -d /tmp/b tools/TtfShape.java tools/Banner.java
+$JAVA_HOME/bin/java -Djava.awt.headless=true -cp /tmp/b Banner \
+  iconsrc/generated/ic_launcher_512.png docs/banner.png
+```
+
 Проверка «как это увидит лончер» — обрезка до видимых 72dp, тени, тёмные обои:
 
 ```bash
@@ -112,6 +133,18 @@ $JAVA_HOME/bin/java -Djava.awt.headless=true -cp /tmp/icons \
 ```
 
 ## История версий
+
+### Версия 1.8
+
+
+- **Реже просит разблокировку: 15 минут в фоне вместо одной.** Порог был 60 секунд,
+  и на практике PIN спрашивался почти при каждом возврате в приложение.
+- **Отсчёт пошёл от ухода в фон, а не от разблокировки.** Раньше время считалось от
+  момента входа: посидели в приложении час, переключились на минуту — и снова
+  разблокируй. Теперь блокировка появляется, только если приложение пробыло в фоне
+  дольше 15 минут; пока окно на экране, оно считается используемым.
+- Холодный старт и возврат после погашенного экрана дольше 15 минут по-прежнему
+  требуют разблокировки.
 
 ### Версия 1.7
 
@@ -191,8 +224,8 @@ $JAVA_HOME/bin/java -Djava.awt.headless=true -cp /tmp/icons \
 - **Предупреждение о http**: при незашифрованном адресе приложение спрашивает
   подтверждение, прежде чем сохранить.
 - **Блокировка по биометрии или паролю устройства** (`KeyguardManager`, без сторонних
-  библиотек): приложение спрашивает разблокировку при холодном старте и после 60 секунд
-  в фоне.
+  библиотек): приложение спрашивает разблокировку при холодном старте и после
+  15 минут в фоне — отсчёт от ухода в фон, а не от входа.
 - **Настройки** (долгое нажатие «Назад», ~1.2 с, либо кнопка на экране ошибки):
   смена адреса сервера, режим блокировки, выход со сбросом сессии, полный сброс.
 - **Смена сервера в любой момент**: при возврате из настроек приложение перезагружает
@@ -209,6 +242,28 @@ $JAVA_HOME/bin/java -Djava.awt.headless=true -cp /tmp/icons \
 - Приложение не хранит пароль сервера: он уходит один раз на `POST /__auth/login`,
   дальше живёт только cookie сессии. PIN приложения хранится как PBKDF2-хеш с солью.
 - Адрес сервера и настройки лежат только на телефоне, наружу ничего не отправляется.
+
+## Как выпустить новую версию
+
+1. Поднять `VERSION_NAME`/`VERSION_CODE` в `src/ru/serv2026/dsh/AppInfo.java`.
+2. Дописать раздел в README.
+3. Собрать: `bash build.sh` (ключ подписи должен быть тот же, что у прошлого релиза,
+   иначе обновление не встанет поверх).
+4. Поставить тег, запушить и приложить `build/dsh-X.Y.apk` к релизу:
+
+```bash
+git tag v1.8 && git push origin v1.8
+gh release create v1.8 build/dsh-1.8.apk --title "DSH Client 1.8" --notes-file notes.md
+```
+
+Тот же шаг можно отдать GitHub Actions (сборка по тегу, проверка `apksigner verify`
+и прикладывание APK к релизу): для этого в настройках репозитория нужны два секрета,
+иначе сборка подпишется одноразовым ключом и не встанет поверх предыдущей версии:
+
+```bash
+base64 -w0 keystore/dsh-release.jks   # → секрет KEYSTORE_BASE64
+cat keystore/password.txt             # → секрет KEYSTORE_PASSWORD
+```
 
 ## Подпись и ключи
 

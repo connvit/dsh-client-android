@@ -56,8 +56,12 @@ public final class MainActivity extends Activity {
     private static final int REQ_SETUP = 1005;
     private static final int REQ_PIN = 1006;
 
-    /** Сколько времени приложение может быть в фоне, прежде чем снова спросить разблокировку. */
-    private static final long RELOCK_AFTER_MS = 60_000L;
+    /**
+     * Сколько приложение может пробыть в фоне, прежде чем снова спросить разблокировку.
+     * Отсчёт идёт от момента ухода в фон, а не от разблокировки: пока окно на экране,
+     * приложение считается используемым.
+     */
+    private static final long RELOCK_AFTER_MS = 15 * 60_000L;
     private static final long LONG_PRESS_BACK_MS = 1200L;
 
     private Prefs prefs;
@@ -78,6 +82,7 @@ public final class MainActivity extends Activity {
 
     private long lastBackPressAt;
     private long backDownAt;
+    /** Последний момент, когда окно было на экране (или вход только что подтверждён). */
     private long unlockedAt;
     private boolean askingCredential;
     private boolean suppressNextLock;
@@ -165,8 +170,12 @@ public final class MainActivity extends Activity {
         }
         if (suppressNextLock) {
             suppressNextLock = false;
-            unlockedAt = System.currentTimeMillis();
-            return;
+            // Короткий заход в настройки не должен требовать входа заново,
+            // а долгий — обычная отлучка, её проверяем ниже.
+            if (System.currentTimeMillis() - unlockedAt <= RELOCK_AFTER_MS) {
+                unlockedAt = System.currentTimeMillis();
+                return;
+            }
         }
         String mode = prefs.effectiveLock();
         if (Prefs.LOCK_NONE.equals(mode)) {
@@ -691,6 +700,11 @@ public final class MainActivity extends Activity {
     @Override
     protected void onStop() {
         CookieManager.getInstance().flush();
+        // Пока окно было на экране, пользователь работал с приложением: отсчёт
+        // «бездействия» начинается только с ухода в фон.
+        if (!askingCredential) {
+            unlockedAt = System.currentTimeMillis();
+        }
         // В списке недавних задач не должно быть видно переписку, если вход защищён.
         if (root != null && !Prefs.LOCK_NONE.equals(prefs.effectiveLock())) {
             root.setVisibility(View.INVISIBLE);
